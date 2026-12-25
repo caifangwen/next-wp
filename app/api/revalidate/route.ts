@@ -41,7 +41,10 @@ export async function POST(request: NextRequest) {
       // Revalidate specific content type tags
       revalidateTag("wordpress", { expire: 0 });
 
-      if (contentType === "post") {
+      if (contentType === "shiwu_product") {
+        revalidateTag("products", { expire: 0 });
+        revalidatePath("/shop", "layout");
+      } else if (contentType === "post") {
         revalidateTag("posts", { expire: 0 });
         if (contentId) {
           revalidateTag(`post-${contentId}`, { expire: 0 });

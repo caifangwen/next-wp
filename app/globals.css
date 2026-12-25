@@ -105,8 +105,8 @@
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
+        --background: 45 25% 97%;
+        --foreground: 145 12% 19%;
 
         --card: 0 0% 100%;
         --card-foreground: 0 0% 3.9%;
@@ -174,5 +174,13 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+
+    button:not(:disabled), select { cursor: pointer; }
+    :focus-visible { outline: 2px solid #50705d; outline-offset: 4px; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
 }

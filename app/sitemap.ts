@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getAllPostsForSitemap } from "@/lib/wordpress";
 import { siteConfig } from "@/site.config";
+import { getProducts } from "@/lib/catalog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllPostsForSitemap();
@@ -51,5 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...staticUrls, ...postUrls];
+  const products = await getProducts();
+  const productUrls: MetadataRoute.Sitemap = products.map((product) => ({ url: `${siteConfig.site_domain}/shop/${product.slug}`, changeFrequency: "weekly", priority: 0.8 }));
+  return [...staticUrls, { url: `${siteConfig.site_domain}/shop`, changeFrequency: "daily", priority: 0.9 }, { url: `${siteConfig.site_domain}/about`, changeFrequency: "monthly", priority: 0.5 }, ...productUrls, ...postUrls];
 }

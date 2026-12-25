@@ -1,59 +1,11 @@
-import { Button } from "@/components/ui/button";
-import { MobileNav } from "@/components/nav/mobile-nav";
-import { mainMenu } from "@/menu.config";
-import { siteConfig } from "@/site.config";
-import { cn } from "@/lib/utils";
-import Logo from "@/public/logo.svg";
-import Image from "next/image";
+"use client";
 import Link from "next/link";
-
-interface NavProps {
-  className?: string;
-  children?: React.ReactNode;
-  id?: string;
-}
-
-export function Nav({ className, children, id }: NavProps) {
-  return (
-    <nav
-      className={cn("sticky z-50 top-0 bg-background", "border-b", className)}
-      id={id}
-    >
-      <div
-        id="nav-container"
-        className="max-w-5xl mx-auto py-4 px-6 sm:px-8 flex justify-between items-center"
-      >
-        <Link
-          className="hover:opacity-75 transition-all flex gap-4 items-center"
-          href="/"
-        >
-          <Image
-            src={Logo}
-            alt="Logo"
-            loading="eager"
-            className="dark:invert"
-            width={42}
-            height={26.44}
-          />
-          <h2 className="text-sm">{siteConfig.site_name}</h2>
-        </Link>
-        {children}
-        <div className="flex items-center gap-2">
-          <div className="mx-2 hidden md:flex">
-            {Object.entries(mainMenu).map(([key, href]) => (
-              <Button key={href} asChild variant="ghost" size="sm">
-                <Link href={href}>
-                  {key.charAt(0).toUpperCase() + key.slice(1)}
-                </Link>
-              </Button>
-            ))}
-          </div>
-          <Button asChild className="hidden sm:flex">
-            <Link href="https://github.com/9d8dev/next-wp">Get Started</Link>
-          </Button>
-          <MobileNav />
-        </div>
-      </div>
-    </nav>
-  );
+import { usePathname } from "next/navigation";
+import { ShoppingBag, Search, Menu, X, ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { useCart } from "@/components/store/cart-store";
+const links = [{ label: "Home", href: "/" }, { label: "All objects", href: "/shop" }, { label: "Journal", href: "/posts" }, { label: "About us", href: "/about" }];
+export function Nav() {
+  const cart = useCart(), path = usePathname(), [open, setOpen] = useState(false);
+  return <header className="sticky top-0 z-40 bg-[#faf9f6]/95 backdrop-blur-lg"><div className="flex h-8 items-center justify-center gap-3 bg-[#304d41] px-4 text-[10px] tracking-[0.12em] text-white"><span>Less, but better.</span><Link href="/shop" className="flex items-center gap-1 text-white/75">Discover everyday objects <ArrowUpRight size={11} /></Link></div><nav aria-label="Main navigation" className="mx-auto flex h-20 max-w-7xl items-center justify-between border-b border-stone-200 px-5 sm:px-8 lg:px-12"><Link href="/" onClick={() => setOpen(false)} className="flex items-end gap-3"><span className="font-serif text-3xl font-semibold tracking-[0.13em]">SHIWU<span className="text-[#85927e]">.</span></span></Link><div className="hidden h-full items-center gap-9 md:flex">{links.map((link) => <Link key={link.href} href={link.href} aria-current={path === link.href ? "page" : undefined} className={`flex h-full items-center border-b-2 pt-0.5 text-xs transition ${path === link.href ? "border-[#304d41] text-[#304d41]" : "border-transparent text-stone-500 hover:text-[#304d41]"}`}>{link.label}</Link>)}</div><div className="flex items-center gap-4 sm:gap-6"><Link href="/shop" aria-label="Search products"><Search size={19} strokeWidth={1.5} /></Link><Link href="/cart" aria-label={`Cart, ${cart.count} items`} className="flex items-center gap-1.5"><ShoppingBag size={19} strokeWidth={1.5} /><span className="grid min-w-4 place-items-center rounded-full bg-[#e9ede6] px-1 text-[10px] text-[#304d41]">{cart.count}</span></Link><button className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-store-nav" onClick={() => setOpen(!open)}>{open ? <X size={21} /> : <Menu size={21} />}</button></div></nav>{open && <div id="mobile-store-nav" className="border-b border-stone-200 bg-[#faf9f6] px-6 py-5 md:hidden">{links.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="block py-3 text-sm">{link.label}</Link>)}</div>}</header>;
 }

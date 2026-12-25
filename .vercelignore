@@ -1,0 +1,13 @@
+.env*
+.git
+.github
+.github-cli
+.claude
+.pnpm-store
+.next
+node_modules
+deploy
+plugin
+wordpress
+__tests__
+CLAUDE.md

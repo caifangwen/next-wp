@@ -5,7 +5,7 @@ type SiteConfig = {
 };
 
 export const siteConfig: SiteConfig = {
-  site_name: "next-wp",
-  site_description: "Starter template for Headless WordPress with Next.js",
-  site_domain: "https://next-wp.com",
+  site_name: "SHIWU",
+  site_description: "Thoughtfully chosen objects for everyday living.",
+  site_domain: "https://frida-next-wp.vercel.app",
 };
